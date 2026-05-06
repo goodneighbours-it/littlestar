@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Littlestar | Trova l'anima gemella per il tuo cucciolo</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Elementi decorativi per il Parallax -->
+    <div class="parallax-bg">
+        <i class="fa-solid fa-bone parallax-item p-1"></i>
+        <i class="fa-solid fa-paw parallax-item p-2"></i>
+        <i class="fa-solid fa-bone parallax-item p-3"></i>
+        <i class="fa-solid fa-paw parallax-item p-4"></i>
+    </div>
+
+    <!-- 1. Navbar Floating -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i> Littlestar
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#boutique">Boutique</a></li>
+                <li><a href="#pedigree">Pedigree</a></li>
+            </ul>
+            <a href="#download" class="btn btn-primary nav-btn">Scarica l'App</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Trova l'anima gemella per il tuo <span class="highlight">cucciolo</span></h1>
+                <p class="hero-subtitle">Match, giochi, boutique esclusiva e pedigree digitale. Tutto in un'unica app incredibilmente divertente.</p>
+                <div class="hero-cta">
+                    <a href="#download" class="btn btn-primary btn-large">Inizia Ora <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Mockup fittizio dello smartphone -->
+                <div class="smartphone-mockup">
+                    <div class="mockup-screen">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=600&auto=format&fit=crop" alt="Cute dog mockup" class="mockup-img">
+                        <div class="mockup-ui">
+                            <div class="match-badge"><i class="fa-solid fa-heart"></i> It's a Match!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. App Features -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Perché Littlestar spacca</h2>
+            <p>Un intero ecosistema dedicato al tuo migliore amico.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card float-1">
+                <div class="icon-wrapper bg-peach">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <h3>Match & Play</h3>
+                <p>Scorri a destra per trovare nuovi amici di zampa per il parco o per il cuore. Match perfetti basati su razza, energia e zona!</p>
+            </div>
+            <div class="feature-card float-2">
+                <div class="icon-wrapper bg-cream">
+                    <i class="fa-solid fa-shop"></i>
+                </div>
+                <h3>La Boutique</h3>
+                <p>Acquista collari personalizzati, guinzagli di design e accessori trendy. Lo stile del tuo cane, a portata di tap.</p>
+            </div>
+            <div class="feature-card float-3">
+                <div class="icon-wrapper bg-brown">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <h3>DNA & Pedigree</h3>
+                <p>La prima carta d'identità digitale e certificata per il tuo cane. Tieni traccia dei vaccini e del pedigree in modo smart.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive "Swipe" Teaser -->
+    <section class="teaser" id="teaser">
+        <div class="teaser-container">
+            <div class="teaser-text">
+                <h2>Swipe. Match. Woof!</h2>
+                <p>L'interfaccia più fluida di sempre. Trovare amici per il tuo cane non è mai stato così divertente. Prova il brivido dello swipe perfetto.</p>
+            </div>
+            <div class="teaser-cards">
+                <div class="swipe-card card-back">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=400&auto=format&fit=crop" alt="Dog profile">
+                    <div class="card-info">
+                        <h4>Luna, 2</h4>
+                        <p>Labrador • Super attiva</p>
+                    </div>
+                </div>
+                <div class="swipe-card card-front">
+                    <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=400&auto=format&fit=crop" alt="Dog profile">
+                    <div class="card-info">
+                        <h4>Max, 3</h4>
+                        <p>Bulldog • Ama dormire</p>
+                    </div>
+                    <div class="swipe-actions">
+                        <button class="btn-circle btn-nope"><i class="fa-solid fa-xmark"></i></button>
+                        <button class="btn-circle btn-like"><i class="fa-solid fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bottom CTA -->
+    <section class="bottom-cta" id="download">
+        <div class="cta-content">
+            <h2>Pronto a far abbaiare di gioia il tuo cucciolo?</h2>
+            <p>Unisciti a migliaia di pet parent che usano già Littlestar.</p>
+            <div class="store-buttons">
+                <button class="btn btn-primary btn-large store-btn"><i class="fa-brands fa-apple"></i> App Store</button>
+                <button class="btn btn-secondary btn-large store-btn"><i class="fa-brands fa-google-play"></i> Google Play</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Littlestar App. Fatto con <i class="fa-solid fa-heart" style="color:#FF8A65"></i> per i nostri amici a 4 zampe.</p>
+    </footer>
+
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
