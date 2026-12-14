@@ -1,162 +1,57 @@
-// Aspetta che il DOM sia completamente caricato
-document.addEventListener("DOMContentLoaded", () => {
-    
-    // 1. Gestione della Navbar Fluttuante allo scroll
-    const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add("scrolled");
-        } else {
-            navbar.classList.remove("scrolled");
-        }
-    });
+const composer = document.querySelector('#composer');
+const postText = document.querySelector('#post-text');
+const feed = document.querySelector('#posts');
+const postTemplate = document.querySelector('#post-template');
+const feedback = document.querySelector('#feedback');
+const join = document.querySelector('#join');
 
-    // Registra ScrollTrigger per le animazioni allo scroll
-    gsap.registerPlugin(ScrollTrigger);
+for (const control of document.querySelectorAll('#composer, #join, [data-like], .comment-form')) {
+  control.hidden = false;
+}
 
-    // 2. HERO REVEAL: Coreografia d'ingresso (Bouncy Staggered)
-    const heroTl = gsap.timeline();
-    
-    // Il titolo salta fuori a pezzi (se volessimo dividere le parole), qui lo facciamo con le linee
-    heroTl.from(".hero-title", {
-        y: 60,
-        opacity: 0,
-        duration: 1.2,
-        ease: "back.out(1.7)" // Effetto molto bouncy/elastico
-    })
-    .from(".hero-subtitle", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power2.out"
-    }, "-=0.8")
-    .from(".hero-cta .btn", {
-        scale: 0.5,
-        opacity: 0,
-        duration: 0.8,
-        ease: "back.out(2)" // Rimbalzo marcato sul bottone
-    }, "-=0.6")
-    .from(".smartphone-mockup", {
-        x: 100,
-        y: 50,
-        rotation: 15,
-        opacity: 0,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.6)" // Entrata elastica del telefono
-    }, "-=1");
+composer.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const text = postText.value.trim();
+  if (!text) return;
 
-    // 3. PARALLAX BACKGROUND: Le icone si muovono a velocità diverse durante lo scroll
-    gsap.to(".p-1", {
-        y: 200,
-        rotation: 120,
-        ease: "none",
-        scrollTrigger: {
-            trigger: "body",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1.5
-        }
-    });
+  const post = postTemplate.content.cloneNode(true);
+  post.querySelector('.post-text').textContent = text;
+  feed.prepend(post);
+  composer.reset();
+  feedback.textContent = 'Post pubblicato nella demo.';
+});
 
-    gsap.to(".p-2", {
-        y: -150,
-        rotation: -90,
-        ease: "none",
-        scrollTrigger: {
-            trigger: "body",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 2
-        }
-    });
+feed.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-like]');
+  if (!button) return;
 
-    gsap.to(".p-3", {
-        y: 300,
-        x: -100,
-        rotation: 360,
-        ease: "none",
-        scrollTrigger: {
-            trigger: "body",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1
-        }
-    });
+  const liked = button.getAttribute('aria-pressed') === 'true';
+  const count = button.parentElement.querySelector('.reactions');
+  const nextCount = parseInt(count.textContent, 10) + (liked ? -1 : 1);
+  button.setAttribute('aria-pressed', String(!liked));
+  count.textContent = nextCount === 1 ? '1 apprezzamento' : `${nextCount} apprezzamenti`;
+  feedback.textContent = count.textContent;
+});
 
-    gsap.to(".p-4", {
-        y: 250,
-        rotation: 90,
-        ease: "none",
-        scrollTrigger: {
-            trigger: "body",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 2.5
-        }
-    });
+feed.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const text = form.elements.comment.value.trim();
+  if (!text) return;
 
-    // 4. APP FEATURES REVEAL
-    gsap.from(".feature-card", {
-        scrollTrigger: {
-            trigger: ".features",
-            start: "top 75%", // Parte quando l'inizio della sezione tocca il 75% della viewport
-        },
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.2, // Appaiono una dopo l'altra
-        ease: "back.out(1.5)"
-    });
+  const comment = document.createElement('p');
+  const author = document.createElement('strong');
+  author.textContent = 'Sara e Otto';
+  comment.append(author, ` ${text}`);
+  form.previousElementSibling.append(comment);
+  form.reset();
+  feedback.textContent = 'Commento aggiunto nella demo.';
+});
 
-    // 5. TEASER CARDS (Simulazione effetto pop dello swipe)
-    const teaserTl = gsap.timeline({
-        scrollTrigger: {
-            trigger: ".teaser",
-            start: "top 60%"
-        }
-    });
-
-    teaserTl.from(".teaser-text h2, .teaser-text p", {
-        x: -50,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: "power3.out"
-    })
-    .from(".card-back", {
-        x: 100,
-        opacity: 0,
-        rotation: 20,
-        duration: 0.8,
-        ease: "back.out(1.2)"
-    }, "-=0.4")
-    .from(".card-front", {
-        x: -100,
-        opacity: 0,
-        rotation: -20,
-        duration: 0.8,
-        ease: "back.out(1.5)"
-    }, "-=0.6")
-    .from(".btn-circle", {
-        y: 30,
-        opacity: 0,
-        scale: 0,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: "back.out(3)"
-    }, "-=0.3");
-
-    // 6. BOTTOM CTA REVEAL
-    gsap.from(".cta-content", {
-        scrollTrigger: {
-            trigger: ".bottom-cta",
-            start: "top 80%"
-        },
-        scale: 0.9,
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "elastic.out(1, 0.75)"
-    });
-
+join.addEventListener('click', () => {
+  const joined = join.getAttribute('aria-pressed') === 'true';
+  join.setAttribute('aria-pressed', String(!joined));
+  const attendance = joined ? '4 partecipanti' : '5 partecipanti, incluso te';
+  document.querySelector('#attendance').textContent = attendance;
+  feedback.textContent = attendance;
 });
